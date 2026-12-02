@@ -29,6 +29,10 @@ import psutil
 
 gc.enable()
 
+from pingtile.runtime import configure_geo_data_paths
+
+configure_geo_data_paths()
+
 from pingtile.mosaic2tile import doMosaic2tile
 from pingtile.utils import mosaic_maps, maps2Shp_rf
 
