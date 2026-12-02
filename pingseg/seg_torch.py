@@ -14,21 +14,6 @@ from typing import List, Tuple
 from concurrent.futures import ThreadPoolExecutor
 
 
-def _preload_windows_torch_backend() -> None:
-	"""Import torch before other native stacks on Windows to avoid DLL conflicts."""
-
-	if os.name != "nt":
-		return
-
-	_prepare_windows_torch_runtime()
-
-	try:
-		import torch  # noqa: F401
-	except (ImportError, OSError):
-		# seg_torch_folder() raises the user-facing error if torch is still unavailable.
-		pass
-
-
 def _prepare_windows_torch_runtime() -> None:
 	"""Preflight DLL/OpenMP settings for torch on Windows."""
 
@@ -45,9 +30,6 @@ def _prepare_windows_torch_runtime() -> None:
 		except Exception:
 			pass
 
-
-_prepare_windows_torch_runtime()
-_preload_windows_torch_backend()
 
 import numpy as np
 import pandas as pd
